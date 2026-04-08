@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ocho Voces | Revista Digital</title>
+
+<style>
+
+/* ===== ESTILO GENERAL ===== */
+
+body{
+margin:0;
+font-family:"Times New Roman", serif;
+background:#0b0b0b;
+color:white;
+scroll-behavior:smooth;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:black;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+border-bottom:2px solid red;
+z-index:1000;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+}
+
+section{
+padding:100px 20px;
+text-align:center;
+}
+
+h1,h2{
+letter-spacing:2px;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(black,#111);
+}
+
+.anim{
+font-size:60px;
+animation:fade 2s infinite alternate;
+}
+
+@keyframes fade{
+from{opacity:.4;}
+to{opacity:1;}
+}
+
+.btn{
+background:red;
+padding:12px 25px;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+margin-top:20px;
+}
+
+/* TARJETAS */
+
+.card{
+background:#141414;
+margin:15px auto;
+padding:20px;
+max-width:600px;
+border-left:4px solid red;
+border-radius:8px;
+}
+
+/* REVISTA */
+
+.portada{
+width:260px;
+border-radius:10px;
+margin:20px;
+box-shadow:0 0 15px rgba(255,0,0,.4);
+}
+
+/* COMUNIDAD */
+
+input, textarea{
+width:80%;
+padding:10px;
+margin:10px;
+background:#111;
+border:1px solid red;
+color:white;
+}
+
+.post{
+background:#141414;
+margin:15px auto;
+padding:15px;
+width:70%;
+border-radius:8px;
+}
+
+/* MAPA */
+
+iframe{
+border-radius:10px;
+margin-top:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+.anim{font-size:40px;}
+.post{width:90%;}
+}
+
+footer{
+background:black;
+padding:30px;
+border-top:2px solid red;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div><b>OCHO VOCES</b></div>
+<div>
+<a href="#inicio">Inicio</a>
+<a href="#revista">Revista</a>
+<a href="#comunidad">Comunidad</a>
+<a href="#mapa">Mapa</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+<h1 class="anim">OCHO VOCES</h1>
+<p>Infinitas Ideas • Comunicación y Emprendimiento Juvenil</p>
+<button class="btn" onclick="scrollToSection('revista')">Ver Revista</button>
+</section>
+
+<!-- DESCRIPCIÓN -->
+<section>
+<h2>¿Qué es Ocho Voces?</h2>
+
+<p style="max-width:800px;margin:auto;">
+Ocho Voces es una revista digital dedicada a visibilizar ideas,
+historias y proyectos que inspiran el crecimiento personal y empresarial.
+A través de entrevistas y contenido colaborativo conecta emprendedores
+dominicanos creando una comunidad innovadora.
+</p>
+
+</section>
+
+<!-- REVISTA -->
+<section id="revista">
+<h2>Revista del Mes</h2>
+
+<img src="https://via.placeholder.com/300x400" class="portada">
+
+<h3>199 DOP / Mes</h3>
+
+<button class="btn" onclick="comprar()">Suscripción Mensual</button>
+<button class="btn" onclick="comprar()">Suscripción Anual</button>
+
+<h3>Vista previa</h3>
+
+<iframe src="https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+width="80%" height="400"></iframe>
+
+<p id="ventas">🔥 128 emprendedores ya la están leyendo</p>
+
+</section>
+
+<!-- TESTIMONIOS -->
+<section>
+<h2>Testimonios</h2>
+
+<div class="card">“Me inspiró a lanzar mi startup.” — Laura M.</div>
+<div class="card">“Contenido joven y profesional.” — Daniel R.</div>
+<div class="card">“La revista empresarial que faltaba en RD.” — Carlos P.</div>
+
+</section>
+
+<!-- CUENTA REGRESIVA -->
+<section>
+<h2>Próxima edición en:</h2>
+<h1 id="countdown"></h1>
+</section>
+
+<!-- COMUNIDAD -->
+<section id="comunidad">
+
+<h2>Uniendo Voces</h2>
+
+<input id="usuario" placeholder="Tu nombre">
+<textarea id="mensaje" placeholder="Comparte tu opinión..."></textarea>
+<br>
+<button class="btn" onclick="publicar()">Publicar</button>
+
+<div id="feed"></div>
+
+</section>
+
+<!-- MAPA -->
+<section id="mapa">
+
+<h2>Puntos de Acceso</h2>
+
+<iframe
+src="https://maps.google.com/maps?q=Santo%20Domingo&t=&z=13&ie=UTF8&iwloc=&output=embed"
+width="80%" height="400"></iframe>
+
+<p>SDQ Lee • Centros Cuesta Nacional • Santo Domingo</p>
+
+</section>
+
+<footer>
+<p>© 2026 Ocho Voces — República Dominicana</p>
+<a style="color:red"
+href="https://www.instagram.com/p/DW4W-FWGlkS/?igsh=MXZiY2ZvcjlkeGR1"
+target="_blank">Instagram</a>
+</footer>
+
+<script>
+
+/* Scroll */
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+
+/* Compra simulada */
+function comprar(){
+alert("✅ Suscripción activada (simulación)");
+}
+
+/* Comunidad */
+function publicar(){
+
+let user=document.getElementById("usuario").value;
+let msg=document.getElementById("mensaje").value;
+
+if(user===""||msg==="") return;
+
+let post=document.createElement("div");
+post.className="post";
+
+post.innerHTML=`
+<h4>${user}</h4>
+<p>${msg}</p>
+<button onclick="like(this)">❤️ Like</button>
+`;
+
+document.getElementById("feed").prepend(post);
+
+}
+
+function like(btn){
+btn.innerText="❤️ Te gusta";
+}
+
+/* Cuenta regresiva */
+let fecha=new Date("Dec 30, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+let ahora=new Date().getTime();
+let distancia=fecha-ahora;
+
+let dias=Math.floor(distancia/(1000*60*60*24));
+document.getElementById("countdown").innerHTML=dias+" días";
+},1000);
+
+</script>
+
+</body>
+</html>
